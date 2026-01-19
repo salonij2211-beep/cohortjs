@@ -1,0 +1,99 @@
+/* main{
+     width: 100%;
+    height: 100%;
+    background-color: rgb(249, 181, 181);
+    border: 2px solid white;
+} */
+/* body{
+    background-color: black; 
+  display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+     flex-direction: column;
+} */
+ /* #box{
+    height: 100px;
+    width: 100px;
+    background-color: hsl(0, 100%, 50%);
+}
+button{
+    background-color:crimson;
+    padding: 10px 20px;
+    margin-top: 50px;
+}
+h2{
+    font-size: 50px;
+} 
+
+{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+}
+head,body{
+    background-color: lightblue;
+    width: 100%;
+    height: 100%;
+}
+#bulb{
+height: 300px;
+width: 300px;
+ background-color: yellow; 
+ border: solid;
+border-radius: 50%;
+}
+
+
+button{
+    background-color: red; 
+    width: 15%; 
+    padding: 10px 30px;
+    font-size: 20px;
+    margin: 30px;
+} */
+
+
+               /* day43 */
+/* .main{
+    background-color: black;
+   
+} */
+/* #ab{
+    width: 300px;
+    height: 250px;
+    background-color: rgb(249, 181, 181);
+    border: 2px solid white;
+    border-radius:10px ;
+} */
+main{
+     width: 100%;
+    height: 100%;
+    background-color: rgb(249, 181, 181);
+    border: 2px solid white;
+ }
+ h1{
+    font-size: 100px;
+    background-color: lightblue;
+    padding: 10px 50px;
+    border-radius: 10px;
+ }
+button{
+    background-color: red;
+    font-size: 30px;
+    border: none;
+    border-radius:10px;
+    padding: 20px;
+    margin: 10px;
+    cursor: pointer;
+}
+button:hover{
+    background-color: lightskyblue;
+}
+
+button:active{
+    scale: 0.95;
+}
+
+
+                        

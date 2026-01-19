@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Expense Tracker — Student</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#9aa4b2;--accent:#3b82f6;--accent-2:#06b6d4;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial; background:linear-gradient(180deg,#071025 0%, #071a2a 60%);color:#e6eef6;min-height:100vh}
+    .center-screen{display:flex;align-items:center;justify-content:center;height:100vh}
+
+    /* Login / Onboarding */
+    .login-wrap{width:100%;max-width:900px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:28px;box-shadow:0 8px 40px rgba(2,6,23,0.6);display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .brand{display:flex;flex-direction:column;justify-content:center;padding:18px}
+    .brand h1{margin:0;font-size:26px;letter-spacing:0.4px}
+    .brand p{color:var(--muted);margin-top:8px}
+    .login-card{background:var(--card);border-radius:10px;padding:18px;color:#dceefb}
+    label{display:block;font-size:13px;color:var(--muted);margin-top:10px}
+    input,button,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    .btn{background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;color:white;font-weight:600;padding:10px;border-radius:8px;cursor:pointer}
+    .small{font-size:13px;color:var(--muted)}
+
+    /* App layout */
+    .app{display:grid;grid-template-columns:260px 1fr;gap:18px;padding:18px}
+    .sidebar{background:var(--card);padding:18px;border-radius:12px;height:calc(100vh - 72px);overflow:auto}
+    .logo{font-weight:700;letter-spacing:0.6px;margin-bottom:12px}
+    .user-info{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+    .avatar{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#0ea5a4,#60a5fa);display:flex;align-items:center;justify-content:center;font-weight:700}
+    .nav .section{margin-top:12px}
+    .nav button{background:transparent;border:none;color:var(--muted);width:100%;text-align:left;padding:8px;border-radius:8px;cursor:pointer}
+    .nav button.active{color:white;background:var(--glass)}
+
+    .content{min-height:80vh}
+    .topbar{display:flex;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px}
+
+    /* forms & grids */
+    .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px;text-align:left;border-bottom:1px dashed rgba(255,255,255,0.03)}
+    th{color:var(--muted);font-size:13px}
+    td small{color:var(--muted)}
+
+    .items-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    .item-chip{padding:8px;border-radius:8px;background:rgba(255,255,255,0.02);cursor:pointer;text-align:center}
+
+    .actions{display:flex;gap:8px}
+    .pill{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-size:13px}
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+
+    /* responsive */
+    @media(max-width:900px){.login-wrap{grid-template-columns:1fr}.app{grid-template-columns:1fr}.items-list{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+<!-- LOGIN / STUDENT ONBOARDING -->
+<div id="loginScreen" class="center-screen">
+  <div class="login-wrap">
+    <div class="brand">
+      <h1>Smart Expense Tracker</h1>
+      <p class="small">Designed for students — login first to access your personalized dashboard.</p>
+      <div style="margin-top:18px" class="card small">
+        <strong>Project Requirements</strong>
+        <ul style="padding-left:18px;margin:8px 0 0;color:var(--muted)">
+          <li>Student login/account</li>
+          <li>Rich categories (Food, Shopping, Travel, etc.)</li>
+          <li>Each main category has ≥15 items</li>
+          <li>Full transaction detail, filters & export</li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <div class="login-card">
+        <h3 style="margin:0">Student Login / Create Account</h3>
+        <p class="small">Use any email — data stored locally (for demo). For real projects we'll connect to backend.</p>
+
+        <label for="studentName">Full name</label>
+        <input id="studentName" placeholder="e.g. Rahul Sharma" />
+
+        <label for="studentEmail">Email / Student ID</label>
+        <input id="studentEmail" placeholder="student@college.edu" />
+
+        <label for="studentPassword">Password</label>
+        <input id="studentPassword" type="password" placeholder="create a password" />
+
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn" onclick="createAccount()">Create Account & Continue</button>
+          <button class="btn" style="opacity:0.9;background:transparent;border:1px solid rgba(255,255,255,0.06)" onclick="demoLogin()">Demo Login</button>
+        </div>
+        <p class="small" style="margin-top:10px">Already have an account? Enter same details to login.</p>
+      </div>
+
+      <div style="margin-top:12px;color:var(--muted);font-size:13px">Tip: This is a single-file prototype using browser localStorage. For submission you can compress it as ZIP.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- APP -->
+<div id="appScreen" style="display:none">
+  <div style="padding:18px">
+    <div class="app">
+      <aside class="sidebar">
+        <div class="logo">SmartExpense • Student</div>
+        <div class="user-info">
+          <div class="avatar" id="userAvatar">S</div>
+          <div>
+            <div id="userName">Student</div>
+            <div class="small" id="userEmail">email</div>
+          </div>
+        </div>
+
+        <div class="nav">
+          <div class="section">
+            <button id="navDashboard" class="active" onclick="showSection('dashboard', this)">Dashboard</button>
+            <button id="navAdd" onclick="showSection('add', this)">Add Expense</button>
+            <button id="navCategories" onclick="showSection('categories', this)">Categories & Items</button>
+            <button id="navTransactions" onclick="showSection('transactions', this)">Transactions</button>
+            <button id="navSettings" onclick="showSection('settings', this)">Settings</button>
+          </div>
+
+          <div style="margin-top:18px">
+            <button onclick="exportCSV()">Export CSV</button>
+            <button onclick="clearAll()" style="margin-top:8px;background:transparent;border:1px solid rgba(255,0,0,0.08);">Clear Data</button>
+            <button onclick="logout()" style="margin-top:8px;">Logout</button>
+          </div>
+        </div>
+
+        <footer>© SmartExpense • Student Project</footer>
+      </aside>
+
+      <main class="content">
+        <!-- Topbar -->
+        <div class="topbar">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="card">
+              <div class="small">Total Balance Spent</div>
+              <div style="font-size:20px;margin-top:6px" id="totalSpent">₹0</div>
+            </div>
+            <div class="card">
+              <div class="small">Transactions</div>
+              <div style="font-size:20px;margin-top:6px" id="txnCount">0</div>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:12px;align-items:center">
+            <input id="searchBox" placeholder="Search transactions, notes or items" oninput="renderTransactions()" style="max-width:380px" />
+            <div class="pill">Filter by Date
+              <input id="filterDate" type="date" onchange="renderTransactions()" style="background:transparent;border:none;color:inherit;margin-left:8px" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Sections -->
+        <section id="dashboard">
+          <div class="grid-3">
+            <div class="card">
+              <h3 style="margin-top:0">Category Wise Summary</h3>
+              <div id="categorySummary"></div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-top:0">Top Subcategories</h3>
+              <div id="subSummary"></div>
+            </div>
+
+            <div class="card">
+              <h3 style="margin-top:0">Quick Add Items (click to add)</h3>
+              <div class="items-list" id="quickItems"></div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px" class="card">
+            <h3 style="margin-top:0">Recent Transactions</h3>
+            <div id="recentTxns"></div>
+          </div>
+        </section>
+
+        <section id="add" style="display:none">
+          <div class="card">
+            <h3 style="margin-top:0">Add Expense</h3>
+            <div class="grid-2">
+              <div>
+                <label>Main Category</label>
+                <select id="mainCatSelect" onchange="populateItems()"></select>
+
+                <label>Item / Subcategory</label>
+                <select id="itemSelect"></select>
+
+                <label>Amount (₹)</label>
+                <input id="amount" type="number" placeholder="e.g. 250" />
+
+                <label>Date</label>
+                <input id="date" type="date" />
+
+                <label>Payment Mode</label>
+                <select id="payMode"><option>Cash</option><option>UPI</option><option>Card</option></select>
+              </div>
+
+              <div>
+                <label>Note / Merchant</label>
+                <input id="note" placeholder="e.g. canteen, flipkart" />
+
+                <label>Quantity (optional)</label>
+                <input id="qty" type="number" placeholder="1" />
+
+                <label>Tags (comma separated)</label>
+                <input id="tags" placeholder="food,lunch" />
+
+                <div style="margin-top:10px;display:flex;gap:8px">
+                  <button class="btn" onclick="addExpenseFromForm()">Add Expense</button>
+                  <button onclick="quickAddSample()" style="background:transparent;border:1px solid rgba(255,255,255,0.06)">Add Sample</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="categories" style="display:none">
+          <div class="card">
+            <h3 style="margin-top:0">Categories & Items (Edit / Add)</h3>
+            <div style="display:flex;gap:12px">
+              <div style="flex:1">
+                <label>New Main Category</label>
+                <input id="newMain" placeholder="e.g. Utilities" />
+                <button style="margin-top:8px" onclick="addMainCategory()">Add Main Category</button>
+
+                <div style="margin-top:12px">
+                  <label>Choose Main</label>
+                  <select id="mainForItem" onchange="renderItemsForMain()"></select>
+
+                  <label style="margin-top:8px">New Item / Subcategory</label>
+                  <input id="newItem" placeholder="e.g. Maggi" />
+                  <button style="margin-top:8px" onclick="addItemToMain()">Add Item</button>
+                </div>
+              </div>
+
+              <div style="flex:2">
+                <h4>Items</h4>
+                <div id="itemsForMain"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="transactions" style="display:none">
+          <div class="card">
+            <h3 style="margin-top:0">All Transactions</h3>
+            <div style="overflow:auto;max-height:520px">
+              <table>
+                <thead>
+                  <tr><th>Date</th><th>Category → Item</th><th>Amount</th><th>Qty</th><th>Note</th><th>Payment</th></tr>
+                </thead>
+                <tbody id="txnTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="settings" style="display:none">
+          <div class="card">
+            <h3 style="margin-top:0">Settings</h3>
+            <div class="small">Profile</div>
+            <div style="display:flex;gap:12px;margin-top:8px">
+              <input id="profileName" placeholder="name" />
+              <input id="profileEmail" placeholder="email" />
+              <button onclick="saveProfile()">Save</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---------- Data model ----------
+const DEFAULT_DATA = {
+  users: {},
+  // categories: { main: [items...] }
+  categories: {
+    Food: [
+      'Breakfast','Lunch','Dinner','Snacks','Beverages','Restaurant','Home-cooked','Street Food','Coffee','Tea','Dessert','Fruits','Vegetables','Packed Food','Tiffin','Fast Food'
+    ],
+    Shopping: [
+      'Clothes','Footwear','Backpack','Stationery','Books','Gadgets','Headphones','Phone Accessories','Watches','Wallet','Cosmetics','Hygiene','Groceries','Sunglasses','Jacket'
+    ],
+    Travel: [
+      'Bus','Train','Metro','Auto','Taxi','RideShare','Fuel','Flight','Bus Ticket','Intercity','Local Train','Parking','Toll','Bike Rental','Hotel'
+    ],
+    Utilities: ['Mobile Recharge','Internet','Electricity','Water','Subscription','Laundry','Printing','Gym','Health','Medical','Insurance','House Rent','Maintenance','Repairs','Other']
+  },
+  transactions: []
+};
+
+// Load or init
+let appData = JSON.parse(localStorage.getItem('smart_expense_data')) || DEFAULT_DATA;
+// ensure categories exist
+appData.categories = Object.assign({}, DEFAULT_DATA.categories, appData.categories || {});
+
+let currentUser = null;
+
+function saveData(){ localStorage.setItem('smart_expense_data', JSON.stringify(appData)); }
+
+// ---------- Auth ----------
+function createAccount(){
+  const name = document.getElementById('studentName').value.trim();
+  const email = document.getElementById('studentEmail').value.trim();
+  const pwd = document.getElementById('studentPassword').value;
+  if(!name||!email||!pwd) return alert('Fill name, email and password');
+  appData.users[email] = {name,email,password:pwd};
+  saveData();
+  loginUser(email);
+}
+function demoLogin(){
+  const email='student.demo@school';
+  if(!appData.users[email]){ appData.users[email]={name:'Demo Student',email,password:'demo'}; saveData(); }
+  loginUser(email);
+}
+function loginUser(email){
+  currentUser = appData.users[email];
+  document.getElementById('userName').innerText = currentUser.name;
+  document.getElementById('userEmail').innerText = currentUser.email;
+  document.getElementById('userAvatar').innerText = (currentUser.name||'S').charAt(0).toUpperCase();
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('appScreen').style.display='block';
+  renderAll();
+}
+function logout(){ currentUser=null; document.getElementById('loginScreen').style.display='flex'; document.getElementById('appScreen').style.display='none'; }
+
+// ---------- Categories & Items ----------
+function addMainCategory(){ const name=document.getElementById('newMain').value.trim(); if(!name) return; if(!appData.categories[name]) appData.categories[name]=[]; saveData(); renderAll(); document.getElementById('newMain').value=''; }
+function addItemToMain(){ const main=document.getElementById('mainForItem').value; const item=document.getElementById('newItem').value.trim(); if(!item) return; if(!appData.categories[main]) appData.categories[main]=[]; if(!appData.categories[main].includes(item)) appData.categories[main].push(item); saveData(); renderAll(); document.getElementById('newItem').value=''; }
+function renderItemsForMain(){ const m=document.getElementById('mainForItem').value; const el=document.getElementById('itemsForMain'); el.innerHTML=''; (appData.categories[m]||[]).forEach(it=>{ const d=document.createElement('div'); d.className='item-chip'; d.innerHTML=`${it} <button onclick="removeItem('${m}','${it}')" style="float:right">x</button>`; el.appendChild(d); }); }
+function removeItem(main,item){ const arr=appData.categories[main]||[]; appData.categories[main]=arr.filter(x=>x!==item); saveData(); renderAll(); }
+
+// ---------- Quick UI population ----------
+function populateMainSelects(){ const mains=Object.keys(appData.categories); ['mainCatSelect','mainForItem','mainCategorySelect'].forEach(id=>{ const el=document.getElementById(id); if(!el) return; el.innerHTML=''; mains.forEach(m=>el.innerHTML+=`<option value="${m}">${m}</option>`); }); }
+function populateItems(){ const main=document.getElementById('mainCatSelect').value; const el=document.getElementById('itemSelect'); el.innerHTML=''; (appData.categories[main]||[]).forEach(it=>el.innerHTML+=`<option value="${it}">${it}</option>`); }
+
+// ---------- Expenses / Transactions ----------
+function addExpenseFromForm(){ const main=document.getElementById('mainCatSelect').value; const item=document.getElementById('itemSelect').value; const amount=document.getElementById('amount').value; const date=document.getElementById('date').value; const note=document.getElementById('note').value; const qty=document.getElementById('qty').value||1; const pay=document.getElementById('payMode').value; const tags=document.getElementById('tags').value;
+  if(!amount||!date) return alert('Enter amount and date');
+  const txn={id:Date.now(),user:currentUser.email,main,item,amount:Number(amount),date,note,qty:Number(qty),pay,tags:tags.split(',').map(s=>s.trim()).filter(Boolean)};
+  appData.transactions.unshift(txn); saveData(); renderAll(); clearAddForm(); }
+function clearAddForm(){ ['amount','date','note','qty','tags'].forEach(id=>document.getElementById(id).value=''); }
+function quickAddSample(){ document.getElementById('amount').value=50; document.getElementById('date').value=new Date().toISOString().slice(0,10); document.getElementById('note').value='Sample purchase'; addExpenseFromForm(); }
+
+// ---------- Rendering ----------
+function calcSummaries(){ const catSum={}, subSum={}; let total=0;
+  Object.keys(appData.categories).forEach(m=>catSum[m]=0);
+  appData.transactions.forEach(t=>{ if(t.user!==currentUser.email) return; total+=Number(t.amount); catSum[t.main]=(catSum[t.main]||0)+Number(t.amount); subSum[t.item]=(subSum[t.item]||0)+Number(t.amount); });
+  return {catSum,subSum,total}; }
+
+function renderCategorySummary(){ const el=document.getElementById('categorySummary'); el.innerHTML=''; const s=calcSummaries(); Object.keys(s.catSum).forEach(k=>{ const v=s.catSum[k]; const d=document.createElement('div'); d.className='item-chip'; d.innerHTML=`<strong>${k}</strong><div class="small">₹${v}</div>`; el.appendChild(d); }); document.getElementById('totalSpent').innerText='₹'+s.total; }
+function renderSubSummary(){ const el=document.getElementById('subSummary'); el.innerHTML=''; const s=calcSummaries(); const entries=Object.entries(s.subSum).sort((a,b)=>b[1]-a[1]).slice(0,10); entries.forEach(([k,v])=>{ const d=document.createElement('div'); d.className='item-chip'; d.style.display='block'; d.style.marginBottom='6px'; d.innerHTML=`${k} — ₹${v}`; el.appendChild(d); }); }
+function renderQuickItems(){ const el=document.getElementById('quickItems'); el.innerHTML=''; const mains=Object.keys(appData.categories); mains.forEach(m=>{ (appData.categories[m]||[]).slice(0,8).forEach(it=>{ const d=document.createElement('div'); d.className='item-chip'; d.onclick=()=>{ document.getElementById('mainCatSelect').value=m; populateItems(); document.getElementById('itemSelect').value=it; document.getElementById('amount').focus(); }; d.innerText=`${m} → ${it}`; el.appendChild(d); }); }); }
+function renderRecentTxns(){ const el=document.getElementById('recentTxns'); el.innerHTML=''; const list=appData.transactions.filter(t=>t.user===currentUser.email).slice(0,8); list.forEach(t=>{ const d=document.createElement('div'); d.className='item-chip'; d.style.display='block'; d.style.marginBottom='6px'; d.innerHTML=`<strong>${t.main} → ${t.item}</strong> <div class="small">${t.date} • ₹${t.amount} • ${t.note||''}</div>`; el.appendChild(d); }); document.getElementById('txnCount').innerText=list.length>0?appData.transactions.filter(t=>t.user===currentUser.email).length:0; }
+
+function renderTransactions(){ const tbody=document.getElementById('txnTableBody'); tbody.innerHTML=''; const q=document.getElementById('searchBox').value.toLowerCase(); const fdate=document.getElementById('filterDate').value;
+  const list=appData.transactions.filter(t=>t.user===currentUser.email).filter(t=>{ if(q){ return (t.note||'').toLowerCase().includes(q)||t.item.toLowerCase().includes(q)||t.main.toLowerCase().includes(q); } return true; }).filter(t=> fdate? t.date===fdate : true);
+  list.forEach(t=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td>${t.date}</td><td>${t.main} → ${t.item}</td><td>₹${t.amount}</td><td>${t.qty}</td><td>${t.note||''}</td><td>${t.pay}</td>`; tbody.appendChild(tr); }); }
+
+function renderAll(){ populateMainSelects(); populateItems(); renderCategorySummary(); renderSubSummary(); renderQuickItems(); renderRecentTxns(); renderTransactions(); renderItemsForMain(); }
+
+// ---------- Navigation ----------
+function showSection(id, btn){ document.querySelectorAll('main section').forEach(s=>s.style.display='none'); document.getElementById(id).style.display='block'; document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); }
+
+// ---------- Export / Utilities ----------
+function exportCSV(){ const rows=[['date,main,item,amount,qty,note,pay,tags']]; appData.transactions.filter(t=>t.user===currentUser.email).forEach(t=>{ rows.push([`
+${t.date},"${t.main}","${t.item}",${t.amount},${t.qty},"${(t.note||'').replace(/"/g,'""')}",${t.pay},"${(t.tags||[]).join('|')}"`]); });
+  const blob=new Blob([rows.join('\n')],{type:'text/csv'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='transactions.csv'; a.click(); URL.revokeObjectURL(url);
+}
+function clearAll(){ if(!confirm('Clear all saved data? This will reset demo and your transactions.')) return; localStorage.removeItem('smart_expense_data'); location.reload(); }
+function saveProfile(){ const n=document.getElementById('profileName').value; const e=document.getElementById('profileEmail').value; if(n) currentUser.name=n; if(e) currentUser.email=e; document.getElementById('userName').innerText=currentUser.name; document.getElementById('userEmail').innerText=currentUser.email; appData.users[currentUser.email]=currentUser; saveData(); alert('Profile saved'); }
+
+// initial demo login if user already exists in localStorage
+(function(){ if(Object.keys(appData.users||{}).length>0){ const first=Object.keys(appData.users)[0]; loginUser(first); } })();
+
+</script>
+</body>
+</html>
